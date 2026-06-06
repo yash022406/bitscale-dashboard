@@ -8,6 +8,7 @@ import DemoCard from "./demoCard";
 import GridRow from "./girdRow";
 import AppModal from "@/components/AppModal";
 import FindPeopleModal from "./findPeopleModal/findPeople";
+import DetailsTable from "./detailsTable/detailsTable";
 
 export default function MainSection() {
   const [activeTab, setActiveTab] = useState<"grids" | "starred">("grids");
@@ -69,114 +70,13 @@ export default function MainSection() {
         </div>
 
         {/* ── Top cards ── */}
-        <div className="flex gap-4 mb-6">
+        <div className="flex md:flex-row flex-col gap-4 mb-6">
           <LatestCard />
           <DemoCard />
         </div>
 
         {/* ── Grids table section ── */}
-        <div className="bg-white rounded-xl overflow-hidden">
-          {/* Tabs + search bar */}
-          <div className="flex items-center justify-between px-4 pt-3">
-            {/* Tabs */}
-            <div className="flex items-center gap-1">
-              {(["grids", "starred"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-3 pb-2.5 pt-1 text-sm font-medium transition-all relative capitalize ${
-                    activeTab === tab
-                      ? "text-[#0f172a]"
-                      : "text-[#94a3b8] hover:text-[#64748b]"
-                  }`}
-                >
-                  {tab === "grids" ? "My Grids" : "Starred"}
-                  {activeTab === tab && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#3b82f6] rounded-t-full" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Search + view toggle */}
-            <div className="flex items-center gap-2 pb-2">
-              <div className="flex items-center gap-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-3 py-1.5 w-56 group focus-within:border-[#3b82f6] focus-within:bg-white transition-all">
-                <Icon
-                  d={icons.search}
-                  size={13}
-                  className="text-[#94a3b8] flex-shrink-0"
-                />
-                <input
-                  type="text"
-                  placeholder="Search grids and workbooks..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="bg-transparent text-[#374151] text-xs placeholder-[#94a3b8] outline-none w-full"
-                />
-              </div>
-              <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e2e8f0] hover:bg-[#f8fafc] transition-colors">
-                <Icon d={icons.rows} size={14} className="text-[#94a3b8]" />
-              </button>
-            </div>
-          </div>
-
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-[#f1f5f9]">
-                  <th className="w-8 pl-3" />
-                  <th className="w-7" />
-                  <th className="w-8" />
-                  <th className="py-2.5 pr-4 text-left">
-                    <button className="flex items-center gap-1 text-[#374151] text-xs font-semibold hover:text-[#0f172a] transition-colors">
-                      Name
-                      <Icon
-                        d={icons.sortUp}
-                        size={11}
-                        className="text-[#64748b]"
-                      />
-                    </button>
-                  </th>
-                  <th className="py-2.5 w-44 text-left">
-                    <span className="text-[#94a3b8] text-xs font-semibold">
-                      Edited by
-                    </span>
-                  </th>
-                  <th className="py-2.5 w-32 text-left">
-                    <span className="text-[#94a3b8] text-xs font-semibold">
-                      Last edited
-                    </span>
-                  </th>
-                  <th className="py-2.5 w-14 pr-4 text-left">
-                    <span className="text-[#94a3b8] text-xs font-semibold">
-                      Actions
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((grid, i) => (
-                  <GridRow
-                    key={grid.id}
-                    grid={grid}
-                    isLast={i === filtered.length - 1}
-                  />
-                ))}
-                {filtered.length === 0 && (
-                  <tr>
-                    <td
-                      colSpan={7}
-                      className="py-12 text-center text-[#94a3b8] text-sm"
-                    >
-                      No grids match your search.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <DetailsTable />
       </div>
       <AppModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <FindPeopleModal
