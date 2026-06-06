@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Sidebar from "./_components/sidebar";
+import Sidebar from "./_components/sidebar/sidebar";
 import Navbar from "./_components/navbar";
 import MainSection from "./_components/mainSection";
 

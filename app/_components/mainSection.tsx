@@ -5,7 +5,7 @@ import { icons } from "@/lib/icons";
 import { useState } from "react";
 import LatestCard from "./latestCard";
 import DemoCard from "./demoCard";
-import GridRow from "./girdRow";
+import GridRow from "./detailsTable/girdRow";
 import AppModal from "@/components/AppModal";
 import FindPeopleModal from "./findPeopleModal/findPeople";
 import DetailsTable from "./detailsTable/detailsTable";
@@ -28,7 +28,7 @@ export default function MainSection() {
         style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
         {/* ── Header ── */}
-        <div className="flex items-start justify-between mb-6">
+        <div className="flex flex-col md:flex-row gap-4 items-start justify-between mb-6">
           <div>
             <h1 className="text-[#0f172a] text-2xl font-bold tracking-tight">
               Welcome back, Yash!

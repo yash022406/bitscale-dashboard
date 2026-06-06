@@ -1,6 +1,6 @@
 import { icons } from "@/lib/icons";
 import WorkspaceSelector from "./workspaceSelector";
-import SidebarItem from "../../components/sidebarItem";
+import SidebarItem from "../../../components/sidebarItem";
 import { primaryNav, secondaryNav } from "@/lib/constants";
 import { Icon } from "@/components/Icon";
 
@@ -25,7 +25,11 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-[#2563eb] rounded-md flex items-center justify-center">
-              <Icon d={icons.zap} size={14} className="text-white fill-white stroke-none" />
+              <Icon
+                d={icons.zap}
+                size={14}
+                className="text-white fill-white stroke-none"
+              />
             </div>
             <span className="text-[#1e293b] font-bold text-[15px] tracking-tight">
               Bitscale
@@ -74,13 +78,25 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <div className="px-3 py-4 border-t border-[#e2e8f0]">
         <div className="flex items-center gap-2.5">
           <div className="w-6 h-6 bg-[#2563eb] rounded flex items-center justify-center flex-shrink-0">
-            <Icon d={icons.zap} size={11} className="text-white fill-white stroke-none" />
+            <Icon
+              d={icons.zap}
+              size={11}
+              className="text-white fill-white stroke-none"
+            />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-[#1e293b] truncate">Bitscale</p>
-            <p className="text-[10px] text-[#64748b] truncate">Get Support at Bitscale</p>
+            <p className="text-[11px] font-bold text-[#1e293b] truncate">
+              Bitscale
+            </p>
+            <p className="text-[10px] text-[#64748b] truncate">
+              Get Support at Bitscale
+            </p>
           </div>
-          <Icon d={icons.chevronDown} size={12} className="text-[#64748b] ml-auto flex-shrink-0" />
+          <Icon
+            d={icons.chevronDown}
+            size={12}
+            className="text-[#64748b] ml-auto flex-shrink-0"
+          />
         </div>
       </div>
     </aside>

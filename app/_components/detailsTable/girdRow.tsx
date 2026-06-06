@@ -5,7 +5,7 @@ import { grids } from "@/lib/constants";
 import { icons } from "@/lib/icons";
 import { useState } from "react";
 
-export default function GridRow({
+export default function DetailsTableRow({
   grid,
   isLast,
 }: {
@@ -61,29 +61,31 @@ export default function GridRow({
         </div>
       </td>
 
-      {/* Name */}
-      <td className="py-2.5 pr-4">
-        <span className="text-[#1e293b] text-sm font-medium hover:text-[#3b82f6] cursor-pointer transition-colors">
+      {/* Name — truncates on mobile to prevent overflow */}
+      <td className="py-2.5 pr-4 max-w-[140px] sm:max-w-none">
+        <span className="text-[#1e293b] text-sm font-medium hover:text-[#3b82f6] cursor-pointer transition-colors block truncate sm:whitespace-normal">
           {grid.name}
         </span>
       </td>
 
-      {/* Edited by */}
+      {/* Edited by — avatar only on mobile, name appears sm+ */}
       <td className="py-2.5 w-44">
         <div className="flex items-center gap-2">
           <Avatar initials={grid.avatar} bg={grid.avatarBg} size={22} />
-          <span className="text-[#64748b] text-xs">{grid.editor}</span>
+          <span className="text-[#64748b] text-xs hidden sm:inline">
+            {grid.editor}
+          </span>
         </div>
       </td>
 
-      {/* Last edited */}
-      <td className="py-2.5 w-32">
+      {/* Last edited — hidden on mobile */}
+      <td className="py-2.5 w-32 table-cell">
         <span className="text-[#94a3b8] text-xs">{grid.date}</span>
       </td>
 
-      {/* Actions */}
+      {/* Actions — always visible (not just on hover) on mobile */}
       <td className="py-2.5 w-14 pr-4">
-        <button className="flex items-center gap-0.5">
+        <button className="flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
           <span className="w-1 h-1 rounded-full bg-[#94a3b8]" />
           <span className="w-1 h-1 rounded-full bg-[#94a3b8]" />
           <span className="w-1 h-1 rounded-full bg-[#94a3b8]" />

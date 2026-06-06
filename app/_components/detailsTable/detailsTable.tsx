@@ -1,33 +1,33 @@
+"use client";
 import { Icon } from "@/components/Icon";
-import GridRow from "../girdRow";
+import DetailsTableRow from "./girdRow";
 import { icons } from "@/lib/icons";
 import { useState } from "react";
 import { grids } from "@/lib/constants";
 import SwitchTabs from "@/components/SwitchTabs";
 
-export default function DetailsTable({}) {
+export default function DetailsTable() {
   const [activeTab, setActiveTab] = useState<"grids" | "starred">("grids");
   const [search, setSearch] = useState("");
 
   const filtered = grids.filter((g) =>
     g.name.toLowerCase().includes(search.toLowerCase())
   );
+
   return (
     <div className="bg-white rounded-xl overflow-hidden">
-      {/* Tabs + search bar */}
-      <div className="flex items-center justify-between px-4 pt-3">
+      {/* Tabs + search — stacks vertically on mobile */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-4 pt-3 gap-2">
         {/* Tabs */}
-        <div className="flex items-center gap-1">
-          <SwitchTabs
-            tabs={["grids", "starred"]}
-            activeTab={activeTab}
-            onTabChange={(tab) => setActiveTab(tab as "grids" | "starred")}
-          />
-        </div>
+        <SwitchTabs
+          tabs={["grids", "starred"]}
+          activeTab={activeTab}
+          onTabChange={(tab) => setActiveTab(tab as "grids" | "starred")}
+        />
 
         {/* Search + view toggle */}
         <div className="flex items-center gap-2 pb-2">
-          <div className="flex items-center gap-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-3 py-1.5 w-56 group focus-within:border-[#3b82f6] focus-within:bg-white transition-all">
+          <div className="flex items-center gap-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-3 py-1.5 w-full sm:w-56 focus-within:border-[#3b82f6] focus-within:bg-white transition-all">
             <Icon
               d={icons.search}
               size={13}
@@ -41,15 +41,15 @@ export default function DetailsTable({}) {
               className="bg-transparent text-[#374151] text-xs placeholder-[#94a3b8] outline-none w-full"
             />
           </div>
-          <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e2e8f0] hover:bg-[#f8fafc] transition-colors">
+          <button className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg border border-[#e2e8f0] hover:bg-[#f8fafc] transition-colors">
             <Icon d={icons.rows} size={14} className="text-[#94a3b8]" />
           </button>
         </div>
       </div>
 
-      {/* Table */}
+      {/* Table — horizontally scrollable on mobile */}
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="min-w-[600px] w-full">
           <thead>
             <tr className="border-b border-[#f1f5f9]">
               <th className="w-8 pl-3" />
@@ -80,7 +80,7 @@ export default function DetailsTable({}) {
           </thead>
           <tbody>
             {filtered.map((grid, i) => (
-              <GridRow
+              <DetailsTableRow
                 key={grid.id}
                 grid={grid}
                 isLast={i === filtered.length - 1}
